@@ -1,3 +1,11 @@
+//! Game Collection Tracker Helper Function Definitions
+//!
+//! Provides functions which...
+//!
+//! - clear terminal console
+//! - await and ignore user input
+//! - provide user input with optional value or abort value, for multiple types
+//! - output abort operation statement
 use std::error::Error;
 
 use crate::rating::Rating;

@@ -1,3 +1,11 @@
+//! Game Collection Tracker Object Definition
+//!
+//! Contains Game Collection
+//!
+//! Implements add game, view game(s), search game(s), update game, remove game methods
+//!
+//! Implements menu loop method
+
 use crate::game::Game;
 use crate::game_data::*;
 

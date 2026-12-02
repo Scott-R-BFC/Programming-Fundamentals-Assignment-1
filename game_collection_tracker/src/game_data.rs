@@ -1,3 +1,8 @@
+//! Game Data Definitions
+//!
+//! Provides game attribute data and game collection tracker operation data
+//!
+//! Including Attribute / Operation names, descriptions and associated functions
 use crate::game_collection::GameCollection;
 use crate::game_collection_tracker_types::*;
 use crate::game_collection_tracker_helper_functions::*;

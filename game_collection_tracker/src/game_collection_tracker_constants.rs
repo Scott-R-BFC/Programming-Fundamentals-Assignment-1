@@ -1,4 +1,5 @@
-// constant definitions
+//! Game Collection Tracker Constant Definitions
+//!
 /// when user enters [ABORT_COMMAND], during an input, the input is aborted
 pub const ABORT_COMMAND: &str = "abort!";
 /// when user enters [ALL_COMMAND], during an input selection, all options are selected

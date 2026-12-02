@@ -1,3 +1,7 @@
+//! Game object containing optional Game attributes
+//!
+//! Implements getter, setter and output methods
+
 use crate::rating::Rating;
 
 const EMPTY_GAME_ATTRIBUTE_STR: &str = "not specified";

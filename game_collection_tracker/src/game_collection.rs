@@ -1,3 +1,8 @@
+//! Game Collection object that contains dynamic number of Game objects and optional String owner
+//! and name
+//!
+//! Implements getter, setter, update and output methods
+
 use crate::game::Game;
 use crate::rating::Rating;
 

@@ -1,4 +1,7 @@
+//! custom subtype of f32 which can only take values in the range [RATING_RANGE]
+
 use std::error::Error;
+
 const RATING_RANGE: std::ops::RangeInclusive<f32> = 0.0..=10.0;
 
 /// Rating 'inherits' these 'traits from f32

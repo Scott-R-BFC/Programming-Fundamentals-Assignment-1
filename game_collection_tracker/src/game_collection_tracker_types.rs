@@ -1,3 +1,6 @@
+//! Game Collection Tracker Type Definitions
+//! 
+//! provides types used in GameCollectionTracker methods and in game_data definitions
 use std::error::Error;
 
 use crate::rating::Rating;
