@@ -174,9 +174,33 @@ mod tests {
         assert_eq!(empty_game.platform, full_game.platform);
         assert_eq!(empty_game.personal_rating, full_game.personal_rating);
     }
-    
-    //TODO
-    //Test print methods by extracting out formatting to helper function
-    //& just printing the formatted string it returns
-    //auto test helper function & manual test display
+}
+
+
+#[cfg(all(test, feature = "manual_test"))]
+mod manual_tests {
+    use std::io::{self, Write};
+    use super::*;
+
+    #[test]
+    fn manual_test_example() {
+        // move to start of new line after test title printed
+        println!();
+
+        // test setup
+        println!("enter 'PASS' to pass this test");
+
+        // test operator evaluation
+        let mut input: String = String::new();
+
+        io::stdin()
+            .read_line(&mut input)
+            .expect("failed to read input");
+
+        let input: &str = input.trim_end(); // remove trailing \r\n character on windows or \n on linux
+
+        if input != "PASS" {
+            std::panic::resume_unwind(Box::new("FAIL"));
+        }
+    }
 }
