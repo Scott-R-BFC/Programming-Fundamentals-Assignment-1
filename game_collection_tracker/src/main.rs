@@ -26,12 +26,17 @@
 //! - attributes associated with a [game::Game]
 //! - retrieving [game::Game]s from a [game_collection::GameCollection]
 
-#![allow(dead_code)]
+mod rating;
 
 mod game;
+mod game_data;
+
 mod game_collection;
+
+mod game_collection_tracker_constants;
+mod game_collection_tracker_types;
+mod game_collection_tracker_helper_functions;
 mod game_collection_tracker;
-mod rating;
 
 use game_collection_tracker::GameCollectionTracker;
 

@@ -40,7 +40,7 @@ impl GameCollection {
             .filter(|game| game.get_title() == Some(title))
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
@@ -53,7 +53,7 @@ impl GameCollection {
             .filter(|game| game.get_genre() == Some(genre))
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
@@ -66,7 +66,7 @@ impl GameCollection {
             .filter(|game| game.get_publisher() == Some(publisher))
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
@@ -79,7 +79,7 @@ impl GameCollection {
             .filter(|game| game.get_developer() == Some(developer))
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
@@ -92,7 +92,7 @@ impl GameCollection {
             .filter(|game| game.get_platform() == Some(platform))
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
@@ -108,12 +108,13 @@ impl GameCollection {
             })
             .collect();
 
-        if games.len() == 0 {
+        if games.is_empty() {
             return None;
         }
 
         Some(games)
     }
+
     pub fn len(&self) -> usize {
         self.games.len()
     }
@@ -173,10 +174,11 @@ impl GameCollection {
 
         Ok(())
     }
-    pub fn update_name(&mut self, name: Option<String>) {
+
+    pub fn set_name(&mut self, name: Option<String>) {
         self.name = name;
     }
-    pub fn update_owner(&mut self, owner: Option<String>) {
+    pub fn set_owner(&mut self, owner: Option<String>) {
         self.owner = owner;
     }
 
@@ -219,9 +221,9 @@ impl GameCollection {
         }
     }
     pub fn print_game_slice(game_slice: &[&Game]) {
-        for i in 0..game_slice.len() {
+        for (i, game) in game_slice.iter().enumerate() {
             println!("Game Selection Number {}", i);
-            game_slice[i].print();
+            game.print();
         }
     }
     pub fn print_game_at_index(&self, index: usize) {

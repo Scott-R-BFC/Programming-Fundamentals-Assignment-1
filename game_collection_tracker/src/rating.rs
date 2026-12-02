@@ -37,10 +37,14 @@ impl Rating {
     }
 }
 
+/// Tests `Rating` is constructed if and only if input is float in `RATING_RANGE`
 #[cfg(test)]
 mod tests {
+    // use the scope outside of the `tests` block
+    // to access `Rating` and it's methods
     use super::*;
 
+    // constructed `from(float)`
     #[test]
     fn rating_from_below_range() {
         assert!(Rating::from(RATING_RANGE.start() - 1.0).is_err());
@@ -53,15 +57,17 @@ mod tests {
 
     #[test]
     fn rating_from_lower_bound() {
-        let _ = Rating::from(*RATING_RANGE.start());
+       assert!(Rating::from(*RATING_RANGE.start()).is_ok());
     }
 
     #[test]
     fn rating_from_upper_bound() {
-        let _ = Rating::from(*RATING_RANGE.end());
+        assert!(Rating::from(*RATING_RANGE.end()).is_ok());
     }
 
+    #[test]
     fn rating_from_within_range() {
-        let _ = Rating::from((RATING_RANGE.start() + RATING_RANGE.end()) / 2.0);
+        assert!(Rating::from((RATING_RANGE.start() + RATING_RANGE.end()) / 2.0).is_ok());
     }
+
 }
