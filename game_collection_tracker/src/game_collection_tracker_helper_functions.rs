@@ -21,6 +21,19 @@ pub fn await_return() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// prompts user with given string, then awaits user input, when newline character entered, returns
+/// the following based on the inputted string:
+///
+/// if io error then return error
+/// 
+/// if only newline char entered, return Value(None)
+///
+/// if [ABORT_COMMAND] entered, return Value(Abort)
+///
+/// otherwise
+///
+/// return Value(Some(entered_string))
+///
 pub fn input_string(prompt_str: &str) -> Result<Input<String>, Box<dyn Error>> {
     let mut out_string: String = String::new();
 

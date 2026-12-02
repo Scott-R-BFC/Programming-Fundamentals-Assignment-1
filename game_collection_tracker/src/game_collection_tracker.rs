@@ -26,41 +26,6 @@ impl GameCollectionTracker {
         }
     }
 
-    // input collection data
-    /// prompts user to select an index associated with a [Game] until either
-    /// - successfully selected index
-    /// - unsucessfully selected index a number of times greater than [MAX_INPUT_ATTEMPTS]
-    /// - a `std::io` error occurs when inputting the index to be selected
-    fn input_select_game_index(&self) -> Result<Option<usize>, Box<dyn Error>> {
-        let mut select_game_prompt_count = 0;
-
-        let n_games = self.game_collection.len();
-        if n_games == 0 {
-            println!("Cannot Select Game. No Games.");
-            return Ok(None);
-        }
-
-        loop {
-            println!("Select Game.");
-            println!("To abort, enter \"{}\".", ABORT_COMMAND);
-            self.game_collection.print_games();
-
-            match input_usize_in_range(format!("Enter Game Collection Number (in the inclusive range {} .. {}): ", 0, n_games - 1).as_str(), 0..n_games)? {
-                Input::Abort => {
-                    return Ok(None);
-                }
-                Input::Value(Some(value)) => return Ok(Some(value)),
-                Input::Value(None) => {
-                    select_game_prompt_count += 1;
-                    if select_game_prompt_count > MAX_INPUT_ATTEMPTS {
-                        println!("Failed to provide valid input too many times");
-                        return Ok(None);
-                    }
-                }
-            }
-        }
-    }
-
     /// prompts user to select a [Game] attribute until either
     /// - successfully selected [Game] attribute
     /// - unsucessfully selected [Game] attribute a number of times greater than [MAX_INPUT_ATTEMPTS]
@@ -93,6 +58,42 @@ impl GameCollectionTracker {
                 },
                 Input::Abort => {
                     return Ok(None);
+                }
+            }
+        }
+    }
+
+
+    // input collection data
+    /// prompts user to select an index associated with a [Game] until either
+    /// - successfully selected index
+    /// - unsucessfully selected index a number of times greater than [MAX_INPUT_ATTEMPTS]
+    /// - a `std::io` error occurs when inputting the index to be selected
+    fn input_select_game_index(&self) -> Result<Option<usize>, Box<dyn Error>> {
+        let mut select_game_prompt_count = 0;
+
+        let n_games = self.game_collection.len();
+        if n_games == 0 {
+            println!("Cannot Select Game. No Games.");
+            return Ok(None);
+        }
+
+        loop {
+            println!("Select Game.");
+            println!("To abort, enter \"{}\".", ABORT_COMMAND);
+            self.game_collection.print_games();
+
+            match input_usize_in_range(format!("Enter Game Collection Number (in the inclusive range {} .. {}): ", 0, n_games - 1).as_str(), 0..n_games)? {
+                Input::Abort => {
+                    return Ok(None);
+                }
+                Input::Value(Some(value)) => return Ok(Some(value)),
+                Input::Value(None) => {
+                    select_game_prompt_count += 1;
+                    if select_game_prompt_count > MAX_INPUT_ATTEMPTS {
+                        println!("Failed to provide valid input too many times");
+                        return Ok(None);
+                    }
                 }
             }
         }

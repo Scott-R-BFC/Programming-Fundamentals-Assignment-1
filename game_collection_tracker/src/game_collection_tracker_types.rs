@@ -5,6 +5,7 @@ use crate::game::Game;
 use crate::game_collection::GameCollection;
 use crate::game_collection_tracker::GameCollectionTracker;
 
+
 /// result of input function which can provide some value, no value or cause the calling function to
 /// abort operation
 pub enum Input<T> {
@@ -12,17 +13,19 @@ pub enum Input<T> {
     Abort,
 }
 
+type InputFunctionSignature<T> = fn(&str) -> Result<Input<T>, Box<dyn Error>>;
 /// types of function which provide an input associated with a [Game] attribute
 pub enum InputFunction {
-    String(fn(&str) -> Result<Input<String>, Box<dyn Error>>),
-    Rating(fn(&str) -> Result<Input<Rating>, Box<dyn Error>>),
+    String(InputFunctionSignature<String>),
+    Rating(InputFunctionSignature<Rating>),
 }
 
+type UpdateFunctionSignature<T> = fn(&mut GameCollection, usize, Option<T>) -> Result<(), Box<dyn Error>>;
 /// types of [GameCollection] method which update a [Game]'s attribute at a given index in the
 /// collection
 pub enum UpdateFunction {
-    String(fn(&mut GameCollection, usize, Option<String>) -> Result<(), Box<dyn Error>>),
-    Rating(fn(&mut GameCollection, usize, Option<Rating>) -> Result<(), Box<dyn Error>>),
+    String(UpdateFunctionSignature<String>),
+    Rating(UpdateFunctionSignature<Rating>),
 }
 
 /// types of [GameCollection] method which get all games in the collection associated with a given
