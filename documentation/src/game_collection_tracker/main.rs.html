@@ -14,28 +14,34 @@
 <a href=#14 id=14 data-nosnippet>14</a>//! When the [game_collection_tracker::GameCollectionTracker::menu_loop] has been executed, the
 <a href=#15 id=15 data-nosnippet>15</a>//! program terminates
 <a href=#16 id=16 data-nosnippet>16</a>//!
-<a href=#17 id=17 data-nosnippet>17</a>//! #### Module Info
-<a href=#18 id=18 data-nosnippet>18</a>//!
-<a href=#19 id=19 data-nosnippet>19</a>//! Each module contains relevant constant definitions, a `struct` whose name aligns with the
-<a href=#20 id=20 data-nosnippet>20</a>//! module and an `impl` block which provides implementation of the `struct`'s methods.
-<a href=#21 id=21 data-nosnippet>21</a>//!
-<a href=#22 id=22 data-nosnippet>22</a>//! The [game_collection_tracker] module also contains two tables describing data and functions
-<a href=#23 id=23 data-nosnippet>23</a>//! associated with:
-<a href=#24 id=24 data-nosnippet>24</a>//! - operations the user can select from the menu
-<a href=#25 id=25 data-nosnippet>25</a>//! - attributes associated with a [game::Game]
-<a href=#26 id=26 data-nosnippet>26</a>//! - retrieving [game::Game]s from a [game_collection::GameCollection]
-<a href=#27 id=27 data-nosnippet>27</a>
-<a href=#28 id=28 data-nosnippet>28</a></span><span class="attr">#![allow(dead_code)]
-<a href=#29 id=29 data-nosnippet>29</a>
-<a href=#30 id=30 data-nosnippet>30</a></span><span class="kw">mod </span>game;
-<a href=#31 id=31 data-nosnippet>31</a><span class="kw">mod </span>game_collection;
-<a href=#32 id=32 data-nosnippet>32</a><span class="kw">mod </span>game_collection_tracker;
-<a href=#33 id=33 data-nosnippet>33</a><span class="kw">mod </span>rating;
-<a href=#34 id=34 data-nosnippet>34</a>
-<a href=#35 id=35 data-nosnippet>35</a><span class="kw">use </span>game_collection_tracker::GameCollectionTracker;
-<a href=#36 id=36 data-nosnippet>36</a>
-<a href=#37 id=37 data-nosnippet>37</a><span class="doccomment">/// Program entry point: Executes IO loop as described in [Game Collection Tracker](##irogram-info).
-<a href=#38 id=38 data-nosnippet>38</a></span><span class="kw">fn </span>main() -&gt; <span class="prelude-ty">Result</span>&lt;(), Box&lt;<span class="kw">dyn </span>std::error::Error&gt;&gt; {
-<a href=#39 id=39 data-nosnippet>39</a>    GameCollectionTracker::new().menu_loop()
-<a href=#40 id=40 data-nosnippet>40</a>}
+<a href=#17 id=17 data-nosnippet>17</a>//!
+<a href=#18 id=18 data-nosnippet>18</a>//! #### Module Info
+<a href=#19 id=19 data-nosnippet>19</a>//!
+<a href=#20 id=20 data-nosnippet>20</a>//! Each module contains relevant constant definitions, a `struct` whose name aligns with the
+<a href=#21 id=21 data-nosnippet>21</a>//! module and an `impl` block which provides implementation of the `struct`'s methods.
+<a href=#22 id=22 data-nosnippet>22</a>//!
+<a href=#23 id=23 data-nosnippet>23</a>//! The [game_collection_tracker] module also contains two tables describing data and functions
+<a href=#24 id=24 data-nosnippet>24</a>//! associated with:
+<a href=#25 id=25 data-nosnippet>25</a>//! - operations the user can select from the menu
+<a href=#26 id=26 data-nosnippet>26</a>//! - attributes associated with a [game::Game]
+<a href=#27 id=27 data-nosnippet>27</a>//! - retrieving [game::Game]s from a [game_collection::GameCollection]
+<a href=#28 id=28 data-nosnippet>28</a>
+<a href=#29 id=29 data-nosnippet>29</a></span><span class="kw">mod </span>rating;
+<a href=#30 id=30 data-nosnippet>30</a>
+<a href=#31 id=31 data-nosnippet>31</a><span class="kw">mod </span>game;
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">mod </span>game_data;
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">mod </span>game_collection;
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="kw">mod </span>game_collection_tracker_constants;
+<a href=#37 id=37 data-nosnippet>37</a><span class="kw">mod </span>game_collection_tracker_types;
+<a href=#38 id=38 data-nosnippet>38</a><span class="kw">mod </span>game_collection_tracker_helper_functions;
+<a href=#39 id=39 data-nosnippet>39</a><span class="kw">mod </span>game_collection_tracker;
+<a href=#40 id=40 data-nosnippet>40</a>
+<a href=#41 id=41 data-nosnippet>41</a><span class="kw">use </span>game_collection_tracker::GameCollectionTracker;
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a><span class="doccomment">/// Program entry point: Executes IO loop as described in [Game Collection Tracker](##irogram-info).
+<a href=#44 id=44 data-nosnippet>44</a></span><span class="kw">fn </span>main() -&gt; <span class="prelude-ty">Result</span>&lt;(), Box&lt;<span class="kw">dyn </span>std::error::Error&gt;&gt; {
+<a href=#45 id=45 data-nosnippet>45</a>    GameCollectionTracker::new().menu_loop()
+<a href=#46 id=46 data-nosnippet>46</a>}
 </code></pre></div></section></main></body></html>

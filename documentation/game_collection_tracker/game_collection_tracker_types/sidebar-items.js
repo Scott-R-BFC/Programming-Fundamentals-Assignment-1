@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["GetGamesWithAttributeFunction","Input","InputFunction","Operation","UpdateFunction"],"struct":["AttributeData","OperationData"],"type":["InputFunctionSignature","UpdateFunctionSignature"]};

@@ -1,2 +1,2 @@
-createSrcSidebar('[["game_collection_tracker",["",[],["game.rs","game_collection.rs","game_collection_tracker.rs","main.rs","rating.rs"]]]]');
-//{"start":19,"fragment_lengths":[119]}
+createSrcSidebar('[["game_collection_tracker",["",[],["game.rs","game_collection.rs","game_collection_tracker.rs","game_collection_tracker_constants.rs","game_collection_tracker_helper_functions.rs","game_collection_tracker_types.rs","game_data.rs","main.rs","rating.rs"]]],["game_collection_tracker",["",[],["game.rs","game_collection.rs","game_collection_tracker.rs","main.rs","rating.rs"]]]]');
+//{"start":19,"fragment_lengths":[254,120]}

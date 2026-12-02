@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["await_return","clear_console","input_rating","input_string","input_usize_in_range","print_abort_operation"]};

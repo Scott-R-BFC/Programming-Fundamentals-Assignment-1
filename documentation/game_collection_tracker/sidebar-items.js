@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["game","game_collection","game_collection_tracker","rating"]};
+window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["game","game_collection","game_collection_tracker","game_collection_tracker_constants","game_collection_tracker_helper_functions","game_collection_tracker_types","game_data","rating"]};
